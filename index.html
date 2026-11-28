@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8ed">
+  <title>Little Learners — Play, learn & grow!</title>
+  <meta name="description" content="A bright, playful learning corner for kindergarten children to explore letters, numbers, colors and shapes.">
+  <style>
+    :root{--ink:#25304a;--muted:#667085;--coral:#ff786b;--yellow:#ffd166;--blue:#77c9f2;--green:#8ed6a4;--purple:#b7a0f7;--paper:#fffdf9;--line:#f0e9df;--shadow:0 12px 30px #3333330d}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fffaf2;color:var(--ink);font-family:Nunito,"Trebuchet MS",system-ui,sans-serif;font-size:16px}button,a{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:5;background:#fffaf2ed;backdrop-filter:blur(12px);border-bottom:1px solid #f1e8dc}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:1.28rem;font-weight:1000;letter-spacing:-.7px;display:flex;align-items:center;gap:9px}.brand-mark{display:grid;place-items:center;width:39px;height:39px;border-radius:14px;background:#ffe79e;font-size:22px}.navlinks{display:flex;gap:26px;color:#596176;font-weight:800;font-size:.94rem}.navlinks a:hover{color:#e85d50}.nav-cta{border:0;border-radius:999px;background:var(--coral);color:white;padding:11px 18px;font-weight:900;box-shadow:0 5px 0 #e35c51}.nav-cta:active,.primary:active{transform:translateY(3px);box-shadow:none}
+    .hero{padding:58px 0 42px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#9b6b16;background:#fff0c8;padding:8px 13px;border-radius:99px;font-weight:900;font-size:.85rem}.hero h1{font-size:clamp(2.7rem,6vw,4.7rem);line-height:1.03;letter-spacing:-3px;margin:18px 0 16px}.hero h1 span{color:#f06d60}.hero p{color:var(--muted);font-size:1.12rem;line-height:1.7;max-width:510px;margin:0 0 24px}.actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.primary{border:0;border-radius:15px;background:#ff786b;color:white;font-weight:1000;padding:15px 22px;box-shadow:0 5px 0 #e35c51}.text-link{font-weight:900;color:#4f5870}.text-link span{color:#f06d60;font-size:1.3rem;vertical-align:-2px}.hero-art{min-height:365px;position:relative;display:grid;place-items:center}.sunblob{width:300px;height:300px;background:#ffdf86;border-radius:47% 53% 58% 42% / 49% 45% 55% 51%;position:absolute;transform:rotate(-8deg)}.kid{position:relative;font-size:150px;filter:drop-shadow(0 10px 0 #edb95c);animation:bob 3s ease-in-out infinite}.float{position:absolute;background:white;border-radius:18px;box-shadow:var(--shadow);padding:12px 15px;font-size:1.7rem;animation:bob 3.5s ease-in-out infinite}.f1{top:26px;left:8%}.f2{right:1%;top:75px;animation-delay:.6s}.f3{bottom:27px;left:13%;animation-delay:1s}.f4{right:7%;bottom:36px;animation-delay:.3s}@keyframes bob{50%{transform:translateY(-9px) rotate(3deg)}}
+    .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.stat{display:flex;align-items:center;gap:9px;color:#667085;font-weight:800;font-size:.88rem}.stat b{color:var(--ink)}.stat-icon{display:grid;place-items:center;width:33px;height:33px;background:white;border-radius:11px;box-shadow:0 3px 12px #3333330c}
+    section{padding:55px 0}.section-head{text-align:center;margin:0 auto 30px;max-width:620px}.kicker{text-transform:uppercase;letter-spacing:1.4px;color:#e36a5e;font-weight:1000;font-size:.75rem}.section-head h2{font-size:clamp(2rem,4vw,2.7rem);letter-spacing:-1.3px;margin:8px 0}.section-head p{color:var(--muted);line-height:1.6;margin:0}.subjects{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.subject{border:1px solid var(--line);border-radius:22px;background:white;padding:21px;box-shadow:var(--shadow);transition:.2s}.subject:hover{transform:translateY(-5px)}.subject-icon{width:60px;height:60px;display:grid;place-items:center;border-radius:19px;font-size:30px;margin-bottom:17px}.subject h3{margin:0 0 7px;font-size:1.17rem}.subject p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}.subject .go{display:inline-block;margin-top:17px;font-weight:1000;color:#e86b5f}.letters{background:#fff2e9}.alphabet{display:grid;grid-template-columns:repeat(13,1fr);gap:9px}.letter{border:0;min-height:54px;border-radius:15px;background:white;color:#35405b;font-size:1.2rem;font-weight:1000;box-shadow:0 3px 0 #eadfd2;transition:.15s}.letter:hover{background:#ffe27c;transform:translateY(-2px)}.letter:active{transform:translateY(2px);box-shadow:none}.hint{text-align:center;color:var(--muted);font-size:.9rem;margin:16px 0 0}
+    .playbox{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}.game-card{padding:25px;border:1px solid var(--line);border-radius:23px;background:white;box-shadow:var(--shadow)}.game-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.game-top h3{margin:0;font-size:1.2rem}.badge{background:#e8f7ed;color:#348254;border-radius:99px;padding:7px 11px;font-size:.78rem;font-weight:1000}.question{margin:23px 0 17px;padding:20px;border-radius:18px;background:#f6f2ff;text-align:center}.question small{display:block;color:#77728d;font-weight:800;margin-bottom:7px}.question strong{font-size:2rem}.answers{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.answer{border:2px solid #eee8ff;border-radius:13px;background:white;padding:11px 18px;font-weight:1000;color:#42405c;min-width:76px}.answer:hover{border-color:var(--purple);background:#faf8ff}.feedback{min-height:26px;text-align:center;margin:14px 0 0;font-weight:900;color:#348254}.game-colors .question{background:#fff5e3}.game-colors .answer:hover{border-color:#ffbf55;background:#fffaf0}.next{display:block;margin:12px auto 0;border:0;background:transparent;color:#6252af;font-weight:1000}
+    .routine{background:#f0f9f2}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.step{background:white;border-radius:20px;padding:20px;display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow)}.step-num{flex:none;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:#dff5e5;font-weight:1000;color:#387e4b}.step h3{margin:2px 0 5px;font-size:1rem}.step p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}footer{padding:27px 0;border-top:1px solid var(--line);color:#72798a;font-weight:700;font-size:.9rem}.foot{display:flex;justify-content:space-between;gap:15px;align-items:center}.foot strong{color:var(--ink)}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#25304a;color:white;padding:12px 18px;border-radius:99px;font-weight:900;opacity:0;pointer-events:none;transition:.25s;z-index:9}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:5px}.hero-copy{text-align:center}.hero p{margin-left:auto;margin-right:auto}.actions,.stats{justify-content:center}.hero-art{min-height:300px}.sunblob{width:245px;height:245px}.kid{font-size:125px}.subjects{grid-template-columns:repeat(2,1fr)}.alphabet{grid-template-columns:repeat(7,1fr)}.steps{grid-template-columns:1fr}.navlinks{gap:14px}.playbox{grid-template-columns:1fr}}
+    @media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}.nav{height:64px}.navlinks{display:none}.brand{font-size:1.1rem}.nav-cta{padding:10px 13px}.hero{padding-top:38px}.hero h1{letter-spacing:-2px}.hero-art{min-height:265px}.sunblob{width:220px;height:220px}.kid{font-size:110px}.float{font-size:1.35rem;padding:9px 11px}.subjects{gap:10px}.subject{padding:16px}.subject-icon{width:50px;height:50px;font-size:25px}.alphabet{gap:7px}.letter{min-height:45px;font-size:1rem}.foot{flex-direction:column;text-align:center}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Little Learners home"><span class="brand-mark">🌈</span> Little Learners</a>
+      <nav class="navlinks" aria-label="Main navigation"><a href="#subjects">Explore</a><a href="#letters">ABC time</a><a href="#games">Play & learn</a></nav>
+      <a class="nav-cta" href="#games">Let’s play! <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">✨ Big fun for little learners</span>
+          <h1>Learn a little.<br><span>Smile a lot!</span></h1>
+          <p>A happy little learning corner made just for curious kids. Explore letters, numbers, colors and shapes—one playful step at a time.</p>
+          <div class="actions"><a class="primary" href="#subjects">Start exploring <span aria-hidden="true">→</span></a><a class="text-link" href="#games">Try a fun quiz <span aria-hidden="true">↗</span></a></div>
+          <div class="stats"><div class="stat"><span class="stat-icon">🧩</span><span><b>Playful</b> activities</span></div><div class="stat"><span class="stat-icon">🌱</span><span><b>Learn</b> at your pace</span></div><div class="stat"><span class="stat-icon">💛</span><span><b>Made</b> for little ones</span></div></div>
+        </div>
+        <div class="hero-art" aria-label="A cheerful little learner surrounded by learning toys"><div class="sunblob"></div><span class="float f1" aria-hidden="true">🔤</span><span class="float f2" aria-hidden="true">⭐</span><span class="float f3" aria-hidden="true">🎨</span><span class="float f4" aria-hidden="true">🔢</span><span class="kid" aria-hidden="true">🧒</span></div>
+      </div>
+    </section>
+    <section id="subjects">
+      <div class="wrap"><div class="section-head"><span class="kicker">Curiosity starts here</span><h2>What shall we learn today?</h2><p>Pick a little adventure! Every subject is a new chance to discover something wonderful.</p></div>
+        <div class="subjects">
+          <a class="subject" href="#letters"><div class="subject-icon" style="background:#fff0c8">🔤</div><h3>ABC & Letters</h3><p>Meet the alphabet and find the sounds letters make.</p><span class="go">Explore letters →</span></a>
+          <a class="subject" href="#games"><div class="subject-icon" style="background:#e8f6ff">🔢</div><h3>Numbers</h3><p>Count, spot numbers and make math feel like play.</p><span class="go">Count with us →</span></a>
+          <a class="subject" href="#games"><div class="subject-icon" style="background:#ffe9e5">🎨</div><h3>Colors</h3><p>Discover bright colors all around the world.</p><span class="go">Find a color →</span></a>
+          <a class="subject" href="#routine"><div class="subject-icon" style="background:#ede8ff">🔺</div><h3>Shapes</h3><p>Look for circles, stars and shapes everywhere.</p><span class="go">See the shapes →</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="letters" id="letters">
+      <div class="wrap"><div class="section-head"><span class="kicker">A is for apple 🍎</span><h2>Let’s meet the alphabet!</h2><p>Tap a letter to hear its name. Can you say it too?</p></div>
+        <div class="alphabet" aria-label="Interactive alphabet letters" id="alphabet"></div><p class="hint">Grown-up tip: Ask your learner to think of a word that starts with each letter.</p>
+      </div>
+    </section>
+    <section id="games">
+      <div class="wrap"><div class="section-head"><span class="kicker">A tiny brain boost</span><h2>Ready, set… play!</h2><p>Try a quick question. Guess, learn, and give yourself a big high-five!</p></div>
+        <div class="playbox">
+          <article class="game-card">
+            <div class="game-top"><h3>🔢 Number pop!</h3><span class="badge">Count along</span></div>
+            <div class="question"><small>How many apples do you see?</small><strong id="appleQuestion">🍎 🍎 🍎</strong></div>
+            <div class="answers" id="numberAnswers"></div><p class="feedback" id="numberFeedback" aria-live="polite"></p>
+          </article>
+          <article class="game-card game-colors">
+            <div class="game-top"><h3>🌈 Color detective</h3><span class="badge" style="background:#fff0d3;color:#a86a12">Look closely</span></div>
+            <div class="question"><small id="colorPrompt">Which one is yellow?</small><strong>🟡 🔵 🔴</strong></div>
+            <div class="answers" id="colorAnswers"></div><p class="feedback" id="colorFeedback" aria-live="polite"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="routine" id="routine">
+      <div class="wrap"><div class="section-head"><span class="kicker">Little steps, lovely days</span><h2>Learning can happen anywhere</h2><p>Keep it light, take your time, and celebrate every try.</p></div>
+        <div class="steps"><article class="step"><span class="step-num">1</span><div><h3>Pick a favorite</h3><p>Let your little learner choose a letter, number, color or shape to explore.</p></div></article><article class="step"><span class="step-num">2</span><div><h3>Play together</h3><p>Point things out, ask questions and enjoy discovering the answers side by side.</p></div></article><article class="step"><span class="step-num">3</span><div><h3>Celebrate trying</h3><p>A curious question or a brave guess is a wonderful reason to celebrate!</p></div></article></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span><strong>🌈 Little Learners</strong> — little minds, big possibilities.</span><span>Made with care for curious kids & their grown-ups 💛</span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function celebrate(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1900)}
+    function say(text){if('speechSynthesis' in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(text))}else{celebrate(text)}}
+    const alphabet=document.getElementById('alphabet');
+    'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(letter=>{const button=document.createElement('button');button.className='letter';button.type='button';button.textContent=letter;button.setAttribute('aria-label',`Hear the letter ${letter}`);button.addEventListener('click',()=>say(letter));alphabet.appendChild(button)});
+    function setNumberRound(){const count=1+Math.floor(Math.random()*5);document.getElementById('appleQuestion').textContent=Array(count).fill('🍎').join(' ');const options=new Set([count]);while(options.size<3)options.add(1+Math.floor(Math.random()*5));const answers=document.getElementById('numberAnswers');answers.replaceChildren();[...options].sort(()=>Math.random()-.5).forEach(n=>{const b=document.createElement('button');b.className='answer';b.type='button';b.textContent=n;b.addEventListener('click',()=>{const feedback=document.getElementById('numberFeedback');if(n===count){feedback.textContent='That’s right! Great counting! 🎉';celebrate('You got it! Great counting! 🌟');setTimeout(setNumberRound,1500)}else{feedback.textContent='Let’s count the apples together and try again!';say('Let us count together')}});answers.appendChild(b)});document.getElementById('numberFeedback').textContent=''}
+    const colors=['yellow','blue','red'];let colorAnswer='yellow';
+    function setColorRound(){colorAnswer=colors[Math.floor(Math.random()*colors.length)];document.getElementById('colorPrompt').textContent=`Which one is ${colorAnswer}?`;const answers=document.getElementById('colorAnswers');answers.replaceChildren();['Yellow','Blue','Red'].sort(()=>Math.random()-.5).forEach(name=>{const b=document.createElement('button');b.className='answer';b.type='button';b.textContent=name;b.addEventListener('click',()=>{const feedback=document.getElementById('colorFeedback');if(name.toLowerCase()===colorAnswer){feedback.textContent='You found it! What a sharp eye! 🌈';celebrate('Wonderful color spotting! 🎨');setTimeout(setColorRound,1500)}else{feedback.textContent='Not quite—look at the colors and try once more!'}});answers.appendChild(b)});document.getElementById('colorFeedback').textContent=''}
+    setNumberRound();setColorRound();
+  </script>
+</body>
+</html>
